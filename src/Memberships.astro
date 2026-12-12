@@ -1,0 +1,114 @@
+---
+import FrontRange from './FrontRange.astro'
+import { booking } from './booking'
+
+// Use the quoted summer dues directly. The advertised percentages are rounded.
+const plans = [
+  {
+    name: 'Premier', price: 229, summer: 114, discount: 50,
+    hours: 'Weekdays open to close, weekends 8 am – 3 pm',
+    days: 10, league: '25% off league registration',
+    additional: '35% off weekend evening bookings',
+  },
+  {
+    name: 'Evening', price: 159, summer: 95, discount: 40,
+    hours: 'Weekdays 5 pm – close',
+    days: 7, league: 'Free registration for all weekday leagues',
+  },
+  {
+    name: 'Daytime', price: 109, summer: 76, discount: 30,
+    hours: 'Weekdays 8 am – 3 pm',
+    days: 7, league: 'Standard league registration',
+  },
+  {
+    name: 'Student', price: 69, summer: 48, discount: 30,
+    hours: 'Weekdays 2 pm – 6 pm', eligibility: 'Under 18',
+    days: 7, league: 'Standard league registration',
+  },
+  {
+    name: 'Practice', price: 59, summer: 41, discount: 30,
+    hours: 'Weekdays 8 am – 3 pm',
+    days: 3, league: 'Standard league registration',
+    additional: '10% off bookings outside plan hours',
+  },
+]
+---
+<section class="dark" id="memberships" aria-labelledby="plans-title">
+  <div class="intro">
+    <FrontRange />
+    <h2 id="plans-title">Monthly <em>memberships</em></h2>
+    <p>A <b>$25 one-time deposit</b> reserves your spot and locks in your founding rate while your membership stays active. We’ll email you to confirm your plan.</p>
+    <a class="button" href={booking.memberships} aria-describedby="deposit-note">Reserve a founding spot ↗</a>
+    <p id="deposit-note">Trackman shows a $24.99 joining fee and $0.01 per month. The penny is part of your $25 deposit and won’t recur. Monthly membership dues start when we open.</p>
+  </div>
+  <p class="terms">Prices below are standard rates. Summer pricing runs May 1 through September 30.
+    All plans include free self-serve coffee, soda and snacks.</p>
+  <div class="plans">
+    {plans.map(plan => (
+      <article>
+        <h3>{plan.name} {plan.eligibility && <span>{plan.eligibility}</span>}</h3>
+        <div><b>${plan.price}</b> / month</div>
+        <div class="hours">{plan.hours}</div>
+        <ul>
+          <li>Book {plan.days} days ahead</li>
+          {plan.name === 'Practice' && <li>Solo range practice only. No guests or course play.</li>}
+          {plan.eligibility && <li>Parent or guardian waiver required</li>}
+          <li>{plan.league}</li>
+          <li>{plan.additional ?? '25% off bookings outside plan hours'}</li>
+        </ul>
+        <div class="summer">
+          <div>Summer · {plan.discount}% off</div>
+          <b>${plan.summer}</b> / month
+          <div>{plan.name === 'Practice' ? 'Weekdays 8 am – 3 pm only' : 'Access during all open hours'}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="button" href={booking.memberships}>See full terms and join on Trackman ↗</a>
+</section>
+
+<style>
+  section { padding: 0 var(--edge) clamp(48px, 6vw, 100px); isolation: isolate; }
+  .intro { position: relative; padding-block: clamp(40px, 4vw, 80px) 32px; }
+  .intro p { max-width: min(48ch, 49%); }
+  #deposit-note { font-size: .95rem; color: #dee7f0; max-width: min(62ch, 49%); margin-bottom: 0; }
+  .terms { max-width: 85ch; margin: 0; }
+  @media (max-width: 800px) {
+    .intro { padding-top: 0; }
+    .intro p, #deposit-note { max-width: 52ch; }
+  }
+  .plans { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 36px; }
+  article {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 5;
+    gap: 0;
+    background: #fffcf6;
+    color: var(--ink);
+    border-top: 5px solid var(--gold);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: .94rem;
+  }
+  article > * { padding-inline: clamp(14px, 1.4vw, 28px); }
+  h3, article b { font: 700 2rem/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+  h3 { margin: 22px 0 10px; }
+  span { font: 700 .84rem 'DM Sans Variable', sans-serif; white-space: nowrap; text-transform: none; }
+  article b { font-size: 3.2rem; }
+  .hours { padding-block: 12px 18px; font-weight: 700; }
+  ul { list-style: none; margin: 0; padding-block: 18px 24px; border-top: 1px solid #09243f26; }
+  li { display: flex; gap: 8px; }
+  li + li { margin-top: 10px; }
+  li::before { content: '✓'; font-weight: 800; color: #805d23; }
+  .summer { background: var(--paper); padding-block: 18px; }
+  .summer div:first-child { font-weight: 750; }
+  .summer b { font-size: 2rem; line-height: 1.5; }
+  .plans + .button { margin-top: 30px; }
+  @media (max-width: 1180px) { .plans { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 800px) { .plans { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) {
+    .plans { grid-template-columns: 1fr; }
+    article > * { padding-inline: 22px; }
+    h2 { font-size: min(12vw, 54px); }
+  }
+</style>

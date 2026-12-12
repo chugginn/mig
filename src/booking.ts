@@ -1,5 +1,6 @@
-// Paste the venue's public YGB links here when they're ready.
+const venue = 'https://booking.trackmangolf.com/venues/monument-indoor-golf'
 export const booking = {
-  bay: '',
-  memberships: '',
+  bay: venue + '/booking',
+  memberships: venue + '/memberships',
+  events: 'mailto:info@monumentindoorgolf.com',
 }

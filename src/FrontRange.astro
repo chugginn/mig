@@ -1,0 +1,78 @@
+<div class="range" aria-hidden="true">
+  <div class="peaks"></div>
+  <div class="flight">
+    <svg viewBox="0 0 96 44" fill="#f7ebd7">
+      <path d="M0 24 13 21 5 8 13 8 29 19 40 18 24 1 33 1 62 17 75 17Q83 18 96 22L74 25 62 25 32 43 23 43 40 26 25 26 9 34 3 34 12 25Z"/>
+    </svg>
+  </div>
+</div>
+
+<script>
+  const range = document.querySelector('.range')
+  if (range && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.65) return
+      range.classList.add('visible')
+      observer.disconnect()
+    }, { threshold: 0.65 })
+    observer.observe(range)
+  }
+</script>
+
+<style>
+  .range {
+    position: absolute;
+    inset: 0 calc(-1 * var(--edge)) auto 44%;
+    height: min(100%, 26vw);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .peaks {
+    position: absolute;
+    inset: 0;
+    background: white;
+    mask: url('/front-range.webp') center / 100% 100% no-repeat luminance;
+  }
+  .range {
+    mask-image: linear-gradient(to right, transparent, black 34%);
+  }
+  .peaks { opacity: .36; }
+  .flight {
+    position: absolute;
+    top: 54%;
+    z-index: 1;
+    width: 100%;
+    opacity: 0;
+  }
+  .flight svg { display: block; width: clamp(32px, 3.5vw, 62px); transform: rotate(-6deg) scaleY(.74); }
+  .flight::before {
+    content: '';
+    position: absolute;
+    right: 100%;
+    top: 55%;
+    width: 14%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ecc37ba6);
+    transform-origin: right;
+    transform: rotate(-3deg);
+  }
+  @media (max-width: 800px) {
+    .range {
+      position: relative;
+      inset: auto;
+      height: clamp(135px, 39vw, 245px);
+      margin: 0 calc(-1 * var(--edge));
+      mask-image: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .visible .flight { animation: flyover 4.8s .18s linear; }
+  }
+  @keyframes flyover {
+    0% { transform: translate(-12%, 0); }
+    12% { opacity: .68; }
+    85% { opacity: .68; }
+    100% { transform: translate(115%, -4vw); }
+  }
+</style>

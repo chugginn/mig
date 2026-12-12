@@ -1,30 +1,18 @@
 ---
 import '@fontsource/barlow-condensed/latin-700.css'
+import '@fontsource/barlow-condensed/latin-700-italic.css'
+import Memberships from '../Memberships.astro'
 import '@fontsource-variable/dm-sans'
 import { Image } from 'astro:assets'
 import bay from '../bay.png'
 import { booking } from '../booking'
 import '../site.css'
 
-export function getStaticPaths() {
-  return (import.meta.env.DEV ? [undefined, 'clubhouse', 'league'] : [undefined])
-    .map(concept => ({ params: { concept } }))
-}
-
-const style = Astro.params.concept ?? 'fairway'
-const headlines = {
-  fairway: ['Golf season', 'never ends.'],
-  clubhouse: ['Meet you', 'at the bay.'],
-  league: ['League night', 'starts here.'],
-}
-const [first, second] = headlines[style as keyof typeof headlines]
-const primary = booking.bay ? { label: 'Book a bay', href: booking.bay }
-  : { label: 'Plan your visit', href: '#visit' }
 const questions = [
-  ['Do I need a membership?', 'No. Walk-ins are welcome when a bay is available. Check the schedule before heading over once booking opens.'],
+  ['Do I need a membership?', 'No. Walk-ins are welcome when a bay is available. Check availability online before heading over.'],
   ['How many people can share a bay?', 'Up to six people can play in one bay. Each bay has four seats, with more seating in the lobby and at the bar.'],
   ['Can I borrow clubs?', 'Yes, at no extra charge. We have men’s, women’s and junior clubs, plus left-handed men’s sets.'],
-  ['How do I get started?', 'Download the Trackman Golf app before your first visit. You can use it to book and sign in at your bay. We’ll be there to help.'],
+  ['Do I need the Trackman Golf app?', 'League players need both the free Trackman Golf app and a free account. For hourly bay rentals, both are optional. Signing in with the app makes getting started easier.'],
   ['Can we get food and drinks?', 'Yes. We’ll have hot food, a full bar and extra seating if you want to stay after your round.'],
 ]
 ---
@@ -36,25 +24,25 @@ const questions = [
   <title>Monument Indoor Golf | Trackman simulators in Monument, CO</title>
   <meta name="description" content="Play indoor golf in Monument, Colorado. Three Trackman iO bays, leagues, complimentary clubs, hot food and a full bar." />
 </head>
-<body class={style}>
+<body>
   <header>
     <a href="#top" id="top"><img src="/logo.svg" width="200" height="65" alt="Monument Indoor Golf" /></a>
     <nav aria-label="Main">
       <a href="#play">The bays</a><a href="#memberships">Memberships</a>
       <a href="#leagues">Leagues &amp; events</a><a href="#faq">FAQ</a>
     </nav>
-    <a class="button" href={primary.href}>{primary.label} ↗</a>
+    <a class="button" href={booking.bay}>Book a bay ↗</a>
   </header>
   <main>
     <section class="hero">
       <Image class="photo" src={bay} alt="Illustration of a golfer playing a mountain course on an indoor simulator" format="webp" loading="eager" fetchpriority="high" />
       <div class="lead">
-        <small>Monument, Colorado</small>
-        <h1>{first}<br/><em>{second}</em></h1>
+
+        <h1>Golf season<br/><em>never ends.</em></h1>
         <p>Bring your foursome or take a few swings on your own. Three Trackman iO bays, hot food and a full bar await.</p>
         <div class="actions">
-          <a class="button" href={booking.memberships || '#memberships'}>Explore memberships ↗</a>
-          <a href={booking.bay || '#play'}>{booking.bay ? 'Book a bay ↗' : 'See the bays ↓'}</a>
+          <a class="button" href={booking.memberships}>Become a founding member ↗</a>
+          <a href="#memberships">Compare plans ↓</a>
         </div>
       </div>
       <span class="caption">Concept image</span>
@@ -65,21 +53,22 @@ const questions = [
       <a href="https://www.google.com/maps/search/?api=1&query=1415+Cipriani+Loop+Monument+CO">1415 Cipriani Loop, Monument, CO ↗</a>
     </div>
     <section class="row" id="play">
-      <div><small>On the turf</small><h2>Room for six.<br/>Clubs on us.</h2></div>
+      <div><h2>Room for six.<br/><i>Clubs on us.</i></h2></div>
       <div><p>Each of our three simulator bays fits up to six players. Trackman iO measures every shot, so you can work on your drives or play a round with friends.</p>
       <p>New to indoor golf? Borrow a set of clubs for free and we’ll help you get started.</p>
-      {booking.bay ? <a href={booking.bay}>Check availability ↗</a> : <p>Online booking opens soon.</p>}</div>
+      <p>The free Trackman Golf app and account are optional for bay rentals. Using the app makes check-in easier.</p>
+      <a href={booking.bay}>Check bay availability ↗</a></div>
     </section>
-    <section class="row dark" id="memberships">
-      <div><small>Memberships</small><h2>Make it a weekly round.</h2>
-      <p>Planning to play regularly? Membership details and rates are coming soon. You can also play by the hour without joining.</p>
-      {booking.memberships && <a href={booking.memberships}>Compare memberships ↗</a>}</div>
-      <div id="leagues"><small>Leagues &amp; events</small><h2>Bring your crew.</h2>
-      <p>Join a league, work on your swing with a lesson, or get everyone together for a private party or team outing.</p>
-      <a href="#visit">Find us in Monument ↑</a></div>
+    <Memberships />
+    <section class="row" id="leagues">
+      <h2>Leagues &amp; <i>events</i></h2>
+      <div>
+        <p>Our first league is underway. <b>League play requires both the free Trackman Golf app and a free Trackman account.</b> Set up your account before your first round.</p>
+        <p>Interested in league play, lessons, a private party or a corporate outing?</p>
+        <a href={booking.events}>Email info@monumentindoorgolf.com ↗</a></div>
     </section>
-    <section class="row" id="faq">
-      <div><small>First visit</small><h2>Before you play</h2></div>
+    <section class="row faq" id="faq">
+      <div><h2>Before you play</h2></div>
       <div>{questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
     </section>
   </main>
