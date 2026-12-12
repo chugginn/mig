@@ -1,0 +1,69 @@
+:root{--ink:#09243f;--gold:#c19a51;--paper:#f7ebd7;--edge:6vw}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 'DM Sans Variable',sans-serif;color:var(--ink);background:#fffcf6}
+header,nav,.actions,#visit,footer{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+header,footer,#visit{padding:16px var(--edge)}
+header img{display:block;width:clamp(154px,15vw,230px);height:auto}
+a{font-weight:700;color:inherit;text-underline-offset:5px}
+a:hover{opacity:.8}
+nav a,header a,.button{text-decoration:none}
+.button{display:inline-block;background:var(--ink);color:white;padding:15px 24px;border-radius:5px;white-space:nowrap}
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(550px,71svh,850px);background:var(--ink);color:white}
+.photo,.hero:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;z-index:-2}
+.hero:before{content:'';background:linear-gradient(90deg,#031a31fa,#041d36cf 31%,transparent 76%);z-index:-1}
+.lead{padding:5vw var(--edge)}
+small,strong{display:flex;align-items:center;gap:14px;letter-spacing:.15em;font-weight:800;text-transform:uppercase;font-size:.8rem}
+small:before{content:'';width:42px;height:2px;background:var(--gold)}
+.hero small,.dark small,em{color:#ecc37b;font-style:normal}
+h1,h2{font:700 clamp(70px,8.8vw,160px)/.91 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.025em;margin:.18em 0}
+h2{font-size:clamp(46px,5vw,90px)}
+p{font-size:clamp(17px,1.35vw,22px);max-width:44ch}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:30px;gap:24px}
+.hero .button{background:#ebc37c;color:var(--ink)}
+.caption{position:absolute;bottom:12px;right:16px;background:#031a31aa;color:white;padding:3px 8px;font-size:12px}
+#visit{background:var(--paper);padding-block:28px}
+.row{display:grid;grid-template-columns:1fr 1.15fr;gap:7vw;padding:7vw var(--edge)}
+.dark,footer{background:var(--ink);color:white}
+summary{cursor:pointer;font-weight:700;font-size:1.12rem}
+details{border-bottom:1px solid #09243f40;padding:17px 0}
+.clubhouse .hero{background:var(--paper);color:var(--ink);grid-template-columns:48% 52%}
+.clubhouse .photo{position:absolute;left:48%;width:52%;object-position:80%}
+.clubhouse .hero:before{display:none}
+.clubhouse h1,.clubhouse h2{font:normal clamp(60px,6.6vw,125px)/.99 Georgia,serif;text-transform:none;letter-spacing:-.06em}
+.clubhouse h2{font-size:clamp(42px,4.5vw,85px)}
+.clubhouse em{font-style:italic;color:#875f24}
+.clubhouse .hero small{color:var(--ink)}
+.clubhouse .lead{padding-right:3vw}
+.clubhouse #visit{background:var(--ink);color:white}
+.league .hero{align-items:end;min-height:76svh}
+.league .hero:before{background:linear-gradient(0deg,#041a31 0%,transparent 85%),linear-gradient(90deg,#041a3177,transparent)}
+.league h1{font-style:italic;font-size:clamp(68px,8vw,145px)}
+.league .lead{display:grid;grid-template-columns:1.5fr 1fr;align-items:end;column-gap:4vw;padding-bottom:4vw}
+.league small{grid-column:1/-1}
+.league h1{grid-row:2/4}
+.league .actions{margin:0}
+.league #visit{background:var(--gold)}
+@media(max-width:1000px){
+header{flex-wrap:wrap;gap:12px}
+nav{order:3;width:100%;font-size:14px}
+#visit{flex-direction:column;gap:8px;text-align:center}
+.league .lead{display:block}
+.clubhouse .actions{gap:12px}
+}
+@media(max-width:720px){
+header{padding:12px 4vw}
+header img{width:40vw}
+nav{font-size:clamp(11px,3.2vw,15px);gap:4px}
+.button{padding:13px 15px;font-size:14px}
+.hero,.league .hero{min-height:640px;align-items:end}
+.hero .photo{object-position:83%;height:67%}
+.hero:before,.league .hero:before{background:linear-gradient(0deg,var(--ink) 34%,transparent 83%)}
+.lead,.league .lead{padding:230px var(--edge) 52px}
+h1,.league h1{font-size:16vw}
+.actions{gap:16px;font-size:14px;margin-top:22px}
+.clubhouse .hero{display:flex;flex-direction:column;align-items:stretch}
+.clubhouse .photo{position:static;width:100%;height:35svh}
+.clubhouse .lead{padding:32px var(--edge) 52px}
+.row{grid-template-columns:1fr;padding-block:52px;gap:20px}
+footer,#visit{font-size:14px}
+}
