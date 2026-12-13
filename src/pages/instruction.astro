@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets'
+import Layout from '../Layout.astro'
+import derek from '../derek-novotny.png'
+import { booking } from '../booking'
+---
+<Layout title="Golf Instruction with Derek Novotny, PGA | Monument Indoor Golf" description="Meet Derek Novotny, PGA. Start with a nine-hole assessment and build a practice plan with Trackman feedback in Monument, Colorado.">
+  <section class="row feature dark">
+    <div>
+      <h1>Golf <em>instruction</em></h1>
+      <p class="byline">Derek Novotny, PGA</p>
+      <p>Director of Instruction, Level Up Golf Instruction</p>
+      <p>Where do you lose shots during a round? Derek starts with nine holes to see how you choose a club, pick a target and play the next shot when things go sideways.</p>
+      <a class="button" href={booking.events + '?subject=Golf%20lessons%20with%20Derek%20Novotny'}>Ask about lessons ↗</a>
+    </div>
+    <Image class="portrait" src={derek} alt="Derek Novotny, PGA" width={600} format="webp" loading="eager" />
+  </section>
+  <section class="row">
+    <h2>From the bay<br/><i>to the course</i></h2>
+    <div>
+      <p>Derek uses your nine-hole assessment and your goals to build a personal practice plan. You’ll start with the skills that can save you the most strokes.</p>
+      <p>For example, if you often leave a short approach in the bunker, you can use Trackman to learn how far each wedge carries. Then you’ll take those numbers onto the course and practice choosing the right shot.</p>
+    </div>
+  </section>
+  <section class="row faq">
+    <h2>Growing the game</h2>
+    <div>
+      <p>Derek has coached high school golfers for more than a decade. He helps juniors develop their swing alongside the communication and sportsmanship they’ll use with any playing partner.</p>
+      <p>Each year he leads 12 PGA HOPE sessions introducing veterans to golf and runs four women’s clinics. Beginners and experienced golfers are welcome.</p>
+      <a href={booking.events}>Email the team about instruction ↗</a>
+    </div>
+  </section>
+</Layout>

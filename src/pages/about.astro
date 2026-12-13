@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets'
+import Layout from '../Layout.astro'
+import garage from '../garage.jpg'
+---
+<Layout title="Our Story | Monument Indoor Golf" description="How a group of friends playing golf in a garage set out to keep the game going through Colorado winters in Monument.">
+  <section class="hero story">
+    <Image class="photo" src={garage} alt="Illustration of friends watching a golf shot in a garage simulator" format="webp" loading="eager" />
+    <div class="lead">
+      <h1>Our <em>story</em></h1>
+      <p>It started in a garage in Colorado, with a few friends and one more shot before calling it a night.</p>
+    </div>
+    <span class="caption">Concept image</span>
+  </section>
+  <section class="row">
+    <h2>When the snow<br/><i>rolled in</i></h2>
+    <div>
+      <p>We didn’t want the first snowfall to end our golf season. And we liked what we had going in the garage. Someone was always up for another round, and everyone felt at home.</p>
+      <p>That’s the part we wanted to keep when we started Monument Indoor Golf. Walk in, set your hat on the counter, grab a drink and catch up with friends between swings.</p>
+      <p>We’ve traded the garage setup for three Trackman iO bays. Come dial in a wedge, play a league round or try golf for the first time. We’ve got clubs you can borrow.</p>
+      <a class="button" href="/#location">Plan your visit ↓</a>
+    </div>
+  </section>
+</Layout>

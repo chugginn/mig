@@ -45,4 +45,31 @@ h1{font-size:16vw}
 footer,#visit{font-size:14px}
 }
 .faq{background:var(--paper)}
-a.button{white-space:normal;text-align:center} #leagues a{overflow-wrap:anywhere}
+a.button{white-space:normal;text-align:center}
+nav a[aria-current], nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+footer { flex-wrap: wrap; gap: 18px; padding-block: 32px; }
+.feature { align-items: center; }
+.feature h1 { font-size: clamp(54px, 7vw, 120px); }
+.byline { font-size: clamp(24px, 2.5vw, 40px); font-weight: 700; margin-bottom: 0; }
+.byline + p { margin-top: 0; color: var(--paper); }
+.portrait { width: 100%; height: auto; border-radius: 6px; }
+.portrait { max-width: 460px; justify-self: center; }
+.location { padding: 6vw var(--edge); }
+.location p { max-width: none; }
+.pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 30px; }
+figure { position: relative; margin: 0; }
+figure img, iframe { display: block; width: 100%; height: 100%; min-height: 280px; object-fit: cover; border: none; border-radius: 6px; }
+@media (max-width: 1180px) {
+  header { flex-wrap: wrap; }
+  nav { order: 3; width: 100%; }
+}
+@media (max-width: 720px) {
+  nav { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 14px; gap: 0; }
+  nav a { padding: 9px 0; }
+  .pair { grid-template-columns: 1fr; }
+  figure img { min-height: 0; height: auto; }
+  .location { padding-block: 48px; }
+  .story .photo { object-position: center; }
+  .portrait { grid-row: 1; width: 65%; }
+  .feature h1 { font-size: 13vw; }
+}

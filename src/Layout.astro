@@ -1,0 +1,39 @@
+---
+import '@fontsource/barlow-condensed/latin-700.css'
+import '@fontsource/barlow-condensed/latin-700-italic.css'
+import '@fontsource-variable/dm-sans'
+import { booking } from './booking'
+import './site.css'
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props
+const links = [
+  ['/#play', 'The bays'], ['/#memberships', 'Memberships'], ['/instruction', 'Instruction'],
+  ['/#leagues', 'Leagues & events'], ['/about', 'Our story'], ['/#faq', 'FAQ'],
+]
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+</head>
+<body id="top">
+  <header>
+    <a href="/"><img src="/logo.svg" width="200" height="65" alt="Monument Indoor Golf home" /></a>
+    <nav aria-label="Main">
+      {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.replace(/\/$/, '') === href ? 'page' : undefined}>{label}</a>)}
+    </nav>
+    <a class="button" href={booking.bay}>Book a bay ↗</a>
+  </header>
+  <main><slot /></main>
+  <footer>
+    <a href="/">Monument Indoor Golf</a>
+    <a href="/#location">Directions</a>
+    <a href={booking.events}>Contact us</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
