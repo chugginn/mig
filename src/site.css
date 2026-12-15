@@ -7,6 +7,9 @@ header img{display:block;width:clamp(154px,15vw,230px);height:auto}
 .menu-toggle { display: none; }
 a{font-weight:700;color:inherit;text-underline-offset:5px}
 a:hover{opacity:.8}
+.skip-link{position:fixed;top:12px;left:12px;z-index:100}
+.skip-link:not(:focus){transform:translateY(calc(-100% - 20px))}
+:is(a,summary,button):focus-visible{outline:3px solid white;outline-offset:2px;box-shadow:0 0 0 7px var(--ink)}
 nav a,header a,.button{text-decoration:none}
 .button{display:inline-block;background:var(--ink);color:white;padding:15px 24px;border-radius:5px;white-space:nowrap}
 .hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(550px,71svh,850px);background:var(--ink);color:white}

@@ -1,0 +1,68 @@
+---
+import Layout from '../Layout.astro'
+import { booking } from '../booking'
+---
+<Layout title="Privacy Policy | Monument Indoor Golf" description="Learn how Monument Indoor Golf handles website visits, inquiries and booking links, and manage Google Analytics in your browser.">
+  <article>
+    <h1>Privacy <i>policy</i></h1>
+    <p>Last updated December 12, 2026</p>
+    <p>This policy covers visits to monumentindoorgolf.com and inquiries you send to Monument Indoor Golf in Monument, Colorado.</p>
+
+    <h2>When you contact us</h2>
+    <p>If you call or email, we use the contact details and information you provide to answer questions, arrange lessons or events, and follow up on your request. Please keep card numbers and passwords out of email.</p>
+
+    <h2>Bookings and memberships</h2>
+    <p>Our booking and membership links take you to Trackman. You enter account and payment details there. We use the reservation and membership information available to us through Trackman to manage your visit and membership. See <a href="https://www.trackman.com/legal/privacy-policy">Trackman’s privacy notice</a> for how it handles your information.</p>
+
+    <h2>Hosting and maps</h2>
+    <p><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> delivers and protects this website. It processes technical details such as your IP address, browser information and requested pages.</p>
+    <p>When the embedded Google Map loads, your browser connects to Google, which can receive your IP address and browser information and may use cookies. Google also provides the map and directions links. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from partner sites</a>.</p>
+
+    <h2 id="analytics">Website analytics</h2>
+    <p>We use Google Tag Manager and Google Analytics to see which pages people visit, where visitors come from and which links they use. Google Analytics may use cookies and device identifiers to measure visits, approximate location and interactions.</p>
+    <p>We count clicks on booking, membership, phone, email, map and directions links. These clicks tell us what interests visitors. They don’t tell us whether you completed a purchase, placed a call or sent a message.</p>
+    <p>You can turn off our Google Analytics tag in this browser. We save that choice in local storage until you change it or clear site data. We also honor Global Privacy Control by disabling analytics. This setting doesn’t remove existing cookies or control Google Maps or sites you visit through links.</p>
+    <p id="preference" role="status"></p>
+    <button type="button" class="button" hidden>Turn off analytics</button>
+    <noscript>Analytics is inactive because JavaScript is disabled.</noscript>
+
+    <h2>Privacy requests</h2>
+    <p>To ask about your information, request a copy, correction or deletion, or ask us to review a response, email <a href={booking.events}>info@monumentindoorgolf.com</a> or call <a href="tel:+17197148953">(719) 714-8953</a>. We may need to confirm your identity to handle a request.</p>
+    <p>Monument Indoor Golf<br/>1415 Cipriani Loop<br/>Monument, CO 80132</p>
+  </article>
+</Layout>
+<script>
+  const status = document.querySelector('#preference')!
+  const toggle = document.querySelector<HTMLButtonElement>('#preference + button')!
+  function storageError() {
+    status.textContent = 'Your browser couldn’t save this choice. Check your site storage settings.'
+    toggle.hidden = true
+  }
+  if ('globalPrivacyControl' in navigator && navigator.globalPrivacyControl) {
+    status.textContent = 'Analytics is off because Global Privacy Control is active.'
+  } else {
+    try {
+      const key = 'mig-analytics'
+      const off = localStorage.getItem(key) === 'off'
+      status.textContent = off ? 'Analytics is off in this browser.' : 'Analytics is allowed in this browser.'
+      toggle.textContent = off ? 'Allow analytics' : 'Turn off analytics'
+      toggle.hidden = false
+      toggle.onclick = () => {
+        try {
+          if (off) localStorage.removeItem(key)
+          else localStorage.setItem(key, 'off')
+          location.reload()
+        } catch { storageError() }
+      }
+    } catch { storageError() }
+  }
+</script>
+<style>
+  article { max-width: 740px; margin: auto; padding: 5vw 0 8vw; width: 88%; overflow-wrap: anywhere; }
+  h1 { font-size: clamp(54px, 9vw, 104px); }
+  h2 { font-size: clamp(32px, 4vw, 46px); margin-top: 1em; line-height: 1.05; }
+  p { max-width: none; font-size: 18px; line-height: 1.65; }
+  button { border: none; font: inherit; font-weight: 700; cursor: pointer; }
+  button[hidden] { display: none; }
+  #preference { font-weight: 700; }
+</style>

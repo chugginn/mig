@@ -4,23 +4,69 @@ import '@fontsource/barlow-condensed/latin-700-italic.css'
 import '@fontsource-variable/dm-sans'
 import { booking } from './booking'
 import './site.css'
+import { cards } from './social'
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
+const slug = canonical.pathname.replaceAll('/', '')
+const card = Object.hasOwn(cards, slug) ? slug as keyof typeof cards : 'home'
+const image = new URL(`/social/${card}.jpg`, Astro.site)
+const imageAlt = `Monument Indoor Golf — ${cards[card].join(' · ')}`
 const links = [
-  ['/#play', 'The bays'], ['/#memberships', 'Memberships'], ['/instruction', 'Instruction'],
-  ['/#leagues', 'Leagues & events'], ['/about', 'Our story'], ['/#faq', 'FAQ'],
+  ['/#play', 'The Bays'], ['/#memberships', 'Memberships'], ['/instruction', 'Instruction'],
+  ['/#leagues', 'Leagues & Events'], ['/about', 'Our Story'], ['/#faq', 'FAQ'],
 ]
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <script is:inline>
+    let optedOut = navigator.globalPrivacyControl === true;
+    try { optedOut ||= localStorage.getItem('mig-analytics') === 'off'; } catch {}
+    if (!optedOut && ['monumentindoorgolf.com', 'www.monumentindoorgolf.com'].includes(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      const tag = document.createElement('script');
+      tag.async = true;
+      tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MR6KBSMS';
+      document.head.appendChild(tag);
+
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[data-event]');
+        if (!link || event.defaultPrevented) return;
+        window.gtag('event', link.dataset.event, {
+          send_to: 'G-DMNHWKC3NN',
+          cta_location: link.dataset.placement,
+        });
+      });
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <meta name="description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Monument Indoor Golf" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={imageAlt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
+  <meta name="twitter:image:alt" content={imageAlt} />
 </head>
 <body id="top">
+  <a class="skip-link button" href="#main">Skip to content</a>
   <header>
     <a href="/"><img src="/logo.svg" width="200" height="65" alt="Monument Indoor Golf home" /></a>
     <button class="menu-toggle" type="button" aria-label="Main menu" aria-controls="main-nav" aria-expanded="false" hidden>
@@ -32,7 +78,7 @@ const links = [
     <nav id="main-nav" aria-label="Main">
       {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.replace(/\/$/, '') === href ? 'page' : undefined}>{label}</a>)}
     </nav>
-    <a class="button" href={booking.bay}>Book a bay ↗</a>
+    <a class="button" href={booking.bay} data-event="booking_click" data-placement="header">Book a bay ↗</a>
   </header>
   <script is:inline>
     const toggle = document.querySelector('.menu-toggle')
@@ -51,11 +97,12 @@ const links = [
     matchMedia('(max-width: 720px)').addEventListener('change', closeMenu)
     toggle.hidden = false
   </script>
-  <main><slot /></main>
+  <main id="main" tabindex="-1"><slot /></main>
   <footer>
     <a href="/">Monument Indoor Golf</a>
     <a href="/#location">Directions</a>
-    <a href={booking.events}>Contact us</a>
+    <a href={booking.events} data-event="email_click" data-placement="footer">Contact us</a>
+    <a href="/privacy/">Privacy</a>
     <a href="#top">Back to top ↑</a>
   </footer>
 </body>

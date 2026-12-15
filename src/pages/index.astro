@@ -12,6 +12,34 @@ import garage from '../garage.jpg'
 import players from '../sim4.jpg'
 import storefront from '../storefront.png'
 
+const address = {
+  '@type': 'PostalAddress',
+  streetAddress: '1415 Cipriani Loop',
+  addressLocality: 'Monument',
+  addressRegion: 'CO',
+  postalCode: '80132',
+  addressCountry: 'US',
+}
+const location = `${address.streetAddress}, ${address.addressLocality}, ${address.addressRegion} ${address.postalCode}`
+const query = encodeURIComponent(location)
+const venue = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsActivityLocation',
+  '@id': new URL('/#venue', Astro.site),
+  name: 'Monument Indoor Golf',
+  url: Astro.site,
+  logo: new URL('/logo.svg', Astro.site),
+  description: 'Indoor golf in Monument, Colorado with three Trackman iO simulator bays, golf lessons, memberships and leagues.',
+  address,
+  email: booking.events.slice('mailto:'.length),
+  telephone: '+17197148953',
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${query}`,
+  sameAs: [
+    'https://www.facebook.com/profile.php?id=61594976758155',
+    'https://www.instagram.com/MonumentIndoorGolfCO',
+  ],
+}
+
 const questions = [
   ['Do I need a membership?', 'No. Walk-ins are welcome when a bay is available. Check availability online before heading over.'],
   ['How many people can share a bay?', 'Up to six people can play in one bay. Each bay has four seats, with more seating in the lobby and at the bar.'],
@@ -20,7 +48,8 @@ const questions = [
   ['Can we get food and drinks?', 'Yes. We’ll have hot food, a full bar and extra seating if you want to stay after your round.'],
 ]
 ---
-<Layout title="Monument Indoor Golf | Trackman simulators in Monument, CO" description="Play indoor golf in Monument, Colorado. Three Trackman iO bays, lessons, leagues, complimentary clubs, hot food and a full bar.">
+<Layout title="Monument Indoor Golf | Trackman Golf Simulators in Monument, CO" description="Opening soon in Monument, CO. Compare founding memberships, explore three Trackman iO simulator bays and learn about golf lessons and leagues.">
+    <script type="application/ld+json" set:html={JSON.stringify(venue).replace(/</g, '\\u003c')} />
     <section class="hero">
       <Image class="photo" src={bay} alt="Illustration of a golfer playing a mountain course on an indoor simulator" format="webp" loading="eager" fetchpriority="high" />
       <div class="lead">
@@ -28,20 +57,20 @@ const questions = [
         <h1>Golf season<br/><em>never ends.</em></h1>
         <p>Bring your foursome or take a few swings on your own. Three Trackman iO bays, hot food and a full bar await.</p>
         <div class="actions">
-          <a class="button" href={booking.memberships}>Become a founding member ↗</a>
+          <a class="button" href={booking.memberships} data-event="membership_click" data-placement="hero">Become a founding member ↗</a>
           <a href="#memberships">Compare plans ↓</a>
         </div>
       </div>
       <span class="caption">Concept image</span>
     </section>
     <div id="visit">
-      <strong>Opening soon</strong>
+      <strong>Target opening · Jan 9, 2027</strong>
       <span>Planned hours &nbsp; • &nbsp; Daily 8 am – midnight</span>
-      <a href="https://www.google.com/maps/search/?api=1&query=1415+Cipriani+Loop+Monument+CO">1415 Cipriani Loop, Monument, CO ↗</a>
+      <a href={venue.hasMap} data-event="map_click" data-placement="visit">{location} ↗</a>
     </div>
     <section id="play" class="equipment">
       <h2>Powered by Trackman <span>iO</span></h2>
-      <p>See how far your wedge carries or play a full round with friends. All three bays track your club and ball on every swing.</p>
+      <p>See how far your wedge carries or play a full round with friends. Our three golf simulators in Monument track your club and ball on every swing.</p>
       <div class="monitor">
         <Image src={device} alt="Trackman iO launch monitor" format="webp" quality={94} />
       </div>
@@ -50,7 +79,7 @@ const questions = [
         <div>
           <h2>Room for six.<br/><em>Clubs on us.</em></h2>
           <p>Bring up to six players per bay. Borrow clubs for free and we’ll help you get started.</p>
-          <a class="button" href={booking.bay}>Check bay availability ↗</a>
+          <a class="button" href={booking.bay} data-event="booking_click" data-placement="bays">Check bay availability ↗</a>
           <p class="note">The Trackman Golf app makes check-in easier, but you can rent a bay without an app or account.</p>
         </div>
       </div>
@@ -62,7 +91,7 @@ const questions = [
         <div>
           <h2>Leagues &amp; <em>events</em></h2>
           <p>Our first league is underway. <b>League play requires the free Trackman Golf app and a free account.</b></p>
-          <a href={booking.events}>Ask about leagues or private events ↗</a>
+          <a href={booking.events} data-event="email_click" data-placement="leagues_events">Ask about leagues or private events ↗</a>
         </div>
       </section>
       <section>
@@ -85,13 +114,16 @@ const questions = [
     </section>
     <section class="location" id="location">
       <h2>Find us in <i>Monument</i></h2>
-      <p>1415 Cipriani Loop, Monument, CO · <a href="https://www.google.com/maps/dir/?api=1&destination=1415+Cipriani+Loop+Monument+CO">Get directions ↗</a></p>
+      <p>{location} · <a href={`https://www.google.com/maps/dir/?api=1&destination=${query}`} data-event="directions_click" data-placement="location">Get directions ↗</a><br/>
+        <a href={booking.events} data-event="email_click" data-placement="location">{venue.email}</a><br/>
+        <a href={`tel:${venue.telephone}`} data-event="phone_click" data-placement="location">(719) 714-8953</a>
+      </p>
       <div class="pair">
         <figure>
           <Image src={storefront} alt="Illustration of the proposed Monument Indoor Golf storefront" format="webp" />
           <figcaption class="caption">Storefront concept</figcaption>
         </figure>
-        <iframe title="Google Map of 1415 Cipriani Loop, Monument, Colorado" loading="lazy" src="https://www.google.com/maps?q=1415+Cipriani+Loop+Monument+CO&z=15&output=embed"></iframe>
+        <iframe title={`Google Map of ${location}`} loading="lazy" src={`https://www.google.com/maps?q=${query}&z=15&output=embed`}></iframe>
       </div>
     </section>
 </Layout>

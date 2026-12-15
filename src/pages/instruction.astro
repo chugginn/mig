@@ -4,14 +4,14 @@ import Layout from '../Layout.astro'
 import derek from '../derek-novotny.png'
 import { booking } from '../booking'
 ---
-<Layout title="Golf Instruction with Derek Novotny, PGA | Monument Indoor Golf" description="Meet Derek Novotny, PGA. Start with a nine-hole assessment and build a practice plan with Trackman feedback in Monument, Colorado.">
+<Layout title="Golf Lessons in Monument, CO | Derek Novotny, PGA" description="Take indoor golf lessons with Derek Novotny, PGA at Monument Indoor Golf. Start with a nine-hole assessment and build a practice plan with Trackman feedback.">
   <section class="row feature dark">
     <div>
       <h1>Golf <em>instruction</em></h1>
       <p class="byline">Derek Novotny, PGA</p>
       <p>Director of Instruction, Level Up Golf Instruction</p>
-      <p>Where do you lose shots during a round? Derek starts with nine holes to see how you choose a club, pick a target and play the next shot when things go sideways.</p>
-      <a class="button" href={booking.events + '?subject=Golf%20lessons%20with%20Derek%20Novotny'}>Ask about lessons ↗</a>
+      <p>Where do you lose shots during a round? Golf lessons at Monument Indoor Golf start with nine holes so Derek can see how you choose a club, pick a target and play the next shot when things go sideways.</p>
+      <a class="button" href={booking.events + '?subject=Golf%20lessons%20with%20Derek%20Novotny'} data-event="email_click" data-placement="lesson_intro">Ask about lessons ↗</a>
     </div>
     <Image class="portrait" src={derek} alt="Derek Novotny, PGA" width={600} format="webp" loading="eager" />
   </section>
@@ -27,7 +27,7 @@ import { booking } from '../booking'
     <div>
       <p>Derek has coached high school golfers for more than a decade. He helps juniors develop their swing alongside the communication and sportsmanship they’ll use with any playing partner.</p>
       <p>Each year he leads 12 PGA HOPE sessions introducing veterans to golf and runs four women’s clinics. Beginners and experienced golfers are welcome.</p>
-      <a href={booking.events}>Email the team about instruction ↗</a>
+      <a href={booking.events} data-event="email_click" data-placement="lesson_details">Email the team about instruction ↗</a>
     </div>
   </section>
 </Layout>
