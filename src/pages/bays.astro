@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets'
+import Layout from '../Layout.astro'
+import { booking } from '../booking'
+import device from '../trackman-io.png'
+import practice from '../practice.jpg'
+import '../bays.css'
+---
+<Layout title="Trackman iO Simulator Bays | Monument Indoor Golf" description="Explore three indoor golf bays in Monument, CO. Play with up to six people per bay, borrow clubs for free and check hourly rates on Trackman.">
+  <section id="play" class="equipment">
+    <h1>The bays</h1>
+    <p>See how far your wedge carries or play a full round with friends. Our three Trackman iO simulators in Monument track your club and ball on every swing.</p>
+    <div class="monitor">
+      <Image src={device} alt="Trackman iO launch monitor" format="webp" quality={94} />
+    </div>
+    <div class="bay-scene">
+      <Image src={practice} alt="A golfer practicing in a Trackman simulator bay" format="webp" />
+      <div>
+        <h2>Room for six.<br/><em>Clubs on us.</em></h2>
+        <p>Bring up to six players per bay. Borrow clubs for free and we’ll help you get started.</p>
+        <a class="button" href={booking.bay} data-event="booking_click" data-placement="bays">Check rates and availability ↗</a>
+        <p class="note">The Trackman Golf app makes check-in easier, but you can rent a bay without an app or account.</p>
+      </div>
+    </div>
+  </section>
+  <section class="row">
+    <h2>Your first <i>visit</i></h2>
+    <div>
+      <p>Rent a bay by the hour without a membership. Walk-ins are welcome when a bay is open. If you have a time in mind, book ahead on Trackman.</p>
+      <p>Bring your own clubs or borrow a men’s, women’s or junior set. We also have left-handed men’s clubs.</p>
+      <p>Each bay seats four, with more seating in the lobby and at the bar. Stay for hot food and a drink after your round.</p>
+      <a href="/#location">Get directions →</a>
+    </div>
+  </section>
+</Layout>

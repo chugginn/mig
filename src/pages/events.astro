@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets'
+import Layout from '../Layout.astro'
+import players from '../sim4.jpg'
+import { booking } from '../booking'
+---
+<Layout title="Leagues & Events | Monument Indoor Golf" description="Find out how to play in a Trackman golf league or plan a private party or company outing at Monument Indoor Golf in Monument, CO.">
+  <section class="row feature dark">
+    <div>
+      <h1>Leagues<br/>&amp; <em>events</em></h1>
+      <p>Looking for a regular game? Our first league is underway. Tell us which days you can play and ask about the next opportunity to join.</p>
+      <div class="actions">
+        <a class="button" href={booking.events + '?subject=Golf%20leagues'} data-event="email_click" data-placement="leagues_events">Ask about leagues ↗</a>
+        <a href="#private">Private events ↓</a>
+      </div>
+    </div>
+    <Image src={players} alt="Two golfers between shots in a simulator bay" format="webp" loading="eager" />
+  </section>
+  <section class="row">
+    <h2>Before your<br/><i>first match</i></h2>
+    <div>
+      <p>Every league player needs the free Trackman Golf app and a free account. Download the app and sign in before you arrive.</p>
+      <p>Evening members get free registration for weekday leagues. Premier members get 25% off league registration.</p>
+      <a href="/memberships/">Compare memberships →</a>
+    </div>
+  </section>
+  <section class="row faq" id="private">
+    <h2>Private events<br/>&amp; <i>team outings</i></h2>
+    <div>
+      <p>Planning a birthday round or a company outing? We have three bays with room for up to six players each. Guests can borrow clubs for free, and there’s extra seating in the lobby and at the bar.</p>
+      <p>Email us your preferred date, start time and group size so we can discuss bay availability, pricing and food and drink options.</p>
+      <a class="button" href={booking.events + '?subject=Private%20golf%20event'} data-event="email_click" data-placement="private_event">Ask about a private event ↗</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .feature img { width: 100%; height: auto; border-radius: 6px; }
+</style>

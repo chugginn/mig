@@ -1,29 +1,25 @@
-.equipment {
-  text-align: center;
-  padding-top: clamp(52px, 6vw, 100px);
-  background: linear-gradient(#fffcf6, #ede8df);
-  --overlap: clamp(48px, 8vw, 120px);
+.hero.loading-fonts .lead:not(:focus-within) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero:not(.loading-fonts) .lead { transition: opacity 180ms ease-out; }
 }
-.equipment h2 span { text-transform: none; }
-.equipment > p { margin: 22px auto 0; max-width: 55ch; padding-inline: 5vw; }
-.monitor {
-  position: relative;
-  width: min(54vw, 780px);
-  aspect-ratio: 1.66;
-  margin: 2vw auto calc(-1 * var(--overlap));
-  z-index: 1;
-  filter: drop-shadow(0 22px 18px #00132755);
-  pointer-events: none;
+.bay-preview { width: 100%; height: auto; border-radius: 6px; }
+.feature .portrait { max-width: 300px; }
+#memberships { isolation: isolate; padding: 5vw var(--edge); }
+#memberships > div { position: relative; }
+#memberships p { max-width: min(48ch, 49%); }
+@media (max-width: 800px) {
+  #memberships { padding-block: 0 48px; }
+  #memberships p { max-width: 52ch; }
+  #memberships h2 { font-size: min(12vw, 54px); }
 }
-.monitor img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 59%; }
-.bay-scene, .stories section {
+.stories section {
   position: relative;
   isolation: isolate;
   display: flex;
   color: white;
   background: var(--ink);
 }
-.bay-scene > img, .stories img, .bay-scene::before, .stories section::before {
+.stories img, .stories section::before {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -31,19 +27,7 @@
   object-fit: cover;
   z-index: -2;
 }
-.bay-scene {
-  text-align: left;
-  justify-content: flex-end;
-  align-items: center;
-  min-height: 49vw;
-  padding: calc(var(--overlap) + 40px) var(--edge) 6vw;
-}
-.bay-scene > img { object-position: left center; }
-.bay-scene::before, .stories section::before { content: ''; z-index: -1; }
-.bay-scene::before { background: linear-gradient(90deg, transparent 15%, #03192d22 36%, #03192dd9 68%), linear-gradient(transparent 75%, var(--ink)); }
-.bay-scene > div { width: 43%; }
-.bay-scene .button { background: var(--paper); color: var(--ink); }
-.note { font-size: .95rem; max-width: 45ch; }
+.stories section::before { content: ""; z-index: -1; }
 .stories { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .stories section { min-height: max(490px, 42vw); padding: 4vw; align-items: flex-end; }
 .stories section::before { background: linear-gradient(transparent 16%, #031528c9 62%, #031528f7); }
@@ -53,42 +37,12 @@
 .answers { max-width: 850px; margin: auto; padding: clamp(54px, 7vw, 120px) 6vw; box-sizing: content-box; }
 .answers h2 { text-align: center; margin-bottom: 38px; }
 .answers p { max-width: 66ch; }
-.lesson-callout {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(8px, 3vw, 22px);
-  margin-top: 32px;
-  padding: 20px 3%;
-  border-radius: 6px;
-  background: var(--paper);
-  text-decoration: none;
-  line-height: 1.3;
-}
-.lesson-callout img {
-  width: clamp(52px, 16vw, 80px);
-  height: auto;
-  border: 2px solid var(--gold);
-  border-radius: 50%;
-}
-.lesson-callout > span { font-size: clamp(18px, 4.8vw, 24px); }
-.lesson-link {
-  display: block;
-  margin-top: 4px;
-  font-size: clamp(14px, 3.8vw, 17px);
-  text-decoration: underline var(--gold) 2px;
-}
 .answers summary { display: flex; justify-content: space-between; gap: 20px; }
 .answers summary::after { content: '+'; font-size: 1.5rem; line-height: 1; }
 .answers details[open] summary::after { content: '−'; }
 #location { padding-top: 0; text-align: center; }
 #location a { white-space: nowrap; }
 @media (max-width: 800px) {
-  .monitor { width: 78vw; margin-top: 24px; }
-  .bay-scene { padding-top: 59vw; padding-bottom: 40px; }
-  .bay-scene > div { width: 100%; }
-  .bay-scene > img { height: 76vw; }
-  .bay-scene::before { background: linear-gradient(transparent 30vw, var(--ink) 75vw); }
   .stories { grid-template-columns: 1fr; }
   .stories section { padding: 44px var(--edge); min-height: max(420px, 78vw); }
   .stories h2 { font-size: 11vw; }

@@ -36,7 +36,7 @@ const plans = [
 <section class="dark" id="memberships" aria-labelledby="plans-title">
   <div class="intro">
     <FrontRange />
-    <h2 id="plans-title">Monthly <em>memberships</em></h2>
+    <h1 id="plans-title">Monthly <em>memberships</em></h1>
     <p>A <b>$25 one-time deposit</b> reserves your spot and locks in your founding rate while your membership stays active. We’ll email you to confirm your plan.</p>
     <a class="button" href={booking.memberships} data-event="membership_click" data-placement="founding_deposit" aria-describedby="deposit-note">Reserve a founding spot ↗</a>
     <p id="deposit-note">Trackman shows a $24.99 joining fee and $0.01 per month. The penny is part of your $25 deposit and won’t recur. Monthly membership dues start when we open.</p>
@@ -46,7 +46,7 @@ const plans = [
   <div class="plans">
     {plans.map(plan => (
       <article>
-        <h3>{plan.name} {plan.eligibility && <span>{plan.eligibility}</span>}</h3>
+        <h2>{plan.name} {plan.eligibility && <span>{plan.eligibility}</span>}</h2>
         <div><b>${plan.price}</b> / month</div>
         <div class="hours">{plan.hours}</div>
         <ul>
@@ -91,8 +91,9 @@ const plans = [
     font-size: .94rem;
   }
   article > * { padding-inline: clamp(14px, 1.4vw, 28px); }
-  h3, article b { font: 700 2rem/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
-  h3 { margin: 22px 0 10px; }
+  h1 { font-size: clamp(46px, 5vw, 90px); }
+  h2, article b { font: 700 2rem/1.1 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+  h2 { margin: 22px 0 10px; }
   span { font: 700 .84rem 'DM Sans Variable', sans-serif; white-space: nowrap; text-transform: none; }
   article b { font-size: 3.2rem; }
   .hours { padding-block: 12px 18px; font-weight: 700; }
@@ -109,6 +110,6 @@ const plans = [
   @media (max-width: 540px) {
     .plans { grid-template-columns: 1fr; }
     article > * { padding-inline: 22px; }
-    h2 { font-size: min(12vw, 54px); }
+    h1 { font-size: min(12vw, 54px); }
   }
 </style>

@@ -1,11 +1,10 @@
 ---
-import Memberships from '../Memberships.astro'
+import FrontRange from '../FrontRange.astro'
 import { Image } from 'astro:assets'
 import bay from '../bay.png'
 import derek from '../derek-novotny.png'
 import { booking } from '../booking'
 import Layout from '../Layout.astro'
-import device from '../trackman-io.png'
 import practice from '../practice.jpg'
 import '../home.css'
 import garage from '../garage.jpg'
@@ -52,13 +51,26 @@ const questions = [
     <script type="application/ld+json" set:html={JSON.stringify(venue).replace(/</g, '\\u003c')} />
     <section class="hero">
       <Image class="photo" src={bay} alt="Illustration of a golfer playing a mountain course on an indoor simulator" format="webp" loading="eager" fetchpriority="high" />
+      <script is:inline>
+        // The stylesheet has registered the faces by now. Skip the fade on warm loads.
+        const heroFonts = ['700 1em "Barlow Condensed"', 'italic 700 1em "Barlow Condensed"', '1em "DM Sans Variable"']
+        if (document.fonts && !heroFonts.every(font => document.fonts.check(font))) {
+          const hero = document.currentScript.parentElement
+          const reveal = () => hero.classList.remove('loading-fonts')
+          hero.classList.add('loading-fonts')
+          const deadline = setTimeout(reveal, 450)
+          Promise.allSettled(heroFonts.map(font => document.fonts.load(font))).then(() => {
+            clearTimeout(deadline)
+            reveal()
+          })
+        }
+      </script>
       <div class="lead">
-
         <h1>Golf season<br/><em>never ends.</em></h1>
         <p>Bring your foursome or take a few swings on your own. Three Trackman iO bays, hot food and a full bar await.</p>
         <div class="actions">
           <a class="button" href={booking.memberships} data-event="membership_click" data-placement="hero">Become a founding member ↗</a>
-          <a href="#memberships">Compare plans ↓</a>
+          <a href="/memberships/">Compare plans →</a>
         </div>
       </div>
       <span class="caption">Concept image</span>
@@ -68,30 +80,37 @@ const questions = [
       <span>Planned hours &nbsp; • &nbsp; Daily 8 am – midnight</span>
       <a href={venue.hasMap} data-event="map_click" data-placement="visit">{location} ↗</a>
     </div>
-    <section id="play" class="equipment">
-      <h2>Powered by Trackman <span>iO</span></h2>
-      <p>See how far your wedge carries or play a full round with friends. Our three golf simulators in Monument track your club and ball on every swing.</p>
-      <div class="monitor">
-        <Image src={device} alt="Trackman iO launch monitor" format="webp" quality={94} />
-      </div>
-      <div class="bay-scene">
-        <Image src={practice} alt="A golfer practicing in a Trackman simulator bay" format="webp" />
-        <div>
-          <h2>Room for six.<br/><em>Clubs on us.</em></h2>
-          <p>Bring up to six players per bay. Borrow clubs for free and we’ll help you get started.</p>
-          <a class="button" href={booking.bay} data-event="booking_click" data-placement="bays">Check bay availability ↗</a>
-          <p class="note">The Trackman Golf app makes check-in easier, but you can rent a bay without an app or account.</p>
-        </div>
+    <section id="play" class="row feature">
+      <Image class="bay-preview" src={practice} alt="A golfer practicing in a Trackman simulator bay" format="webp" />
+      <div>
+        <h2>Room for six.<br/><i>Clubs on us.</i></h2>
+        <p>Dial in your wedges or play a full round with friends. Each Trackman iO bay fits up to six players, and you can borrow clubs for free.</p>
+        <a href="/bays/">Explore the bays →</a>
       </div>
     </section>
-    <Memberships />
+    <section id="memberships" class="dark">
+      <div>
+        <FrontRange />
+        <h2>Monthly <em>memberships</em></h2>
+        <p>Choose from five plans for solo practice, after-work rounds or weekend play. A $25 deposit locks in your founding rate while your membership stays active.</p>
+        <a class="button" href="/memberships/">Compare plans →</a>
+      </div>
+    </section>
+    <section class="row feature">
+      <div>
+        <h2>Golf <i>instruction</i></h2>
+        <p>Play nine holes with Derek Novotny, PGA. He’ll use your shots and club choices to build a practice plan for your next round.</p>
+        <a href="/instruction/">Meet Derek →</a>
+      </div>
+      <Image class="portrait" src={derek} alt="Derek Novotny, PGA" width={400} format="webp" />
+    </section>
     <div class="stories">
       <section id="leagues">
         <Image src={players} alt="Two golfers between shots in a simulator bay" format="webp" />
         <div>
           <h2>Leagues &amp; <em>events</em></h2>
-          <p>Our first league is underway. <b>League play requires the free Trackman Golf app and a free account.</b></p>
-          <a href={booking.events} data-event="email_click" data-placement="leagues_events">Ask about leagues or private events ↗</a>
+          <p>Join a league for regular competition or bring friends and coworkers together for a private event.</p>
+          <a href="/events/">Explore leagues &amp; events →</a>
         </div>
       </section>
       <section>
@@ -100,17 +119,13 @@ const questions = [
         <div>
           <h2>From the <em>garage</em></h2>
           <p>A few friends wanted to keep playing through a Colorado winter. That’s how Monument Indoor Golf began.</p>
-          <a href="/about">Read our story ↗</a>
+          <a href="/about/">Read our story →</a>
         </div>
       </section>
     </div>
     <section class="answers" id="faq">
       <h2>Before you <i>play</i></h2>
       {questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-      <a class="lesson-callout" href="/instruction">
-        <Image src={derek} alt="" width={160} format="webp" />
-        <span>Looking for lessons?<span class="lesson-link">Meet Derek Novotny, PGA&nbsp;↗</span></span>
-      </a>
     </section>
     <section class="location" id="location">
       <h2>Find us in <i>Monument</i></h2>

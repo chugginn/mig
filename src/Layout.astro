@@ -2,6 +2,9 @@
 import '@fontsource/barlow-condensed/latin-700.css'
 import '@fontsource/barlow-condensed/latin-700-italic.css'
 import '@fontsource-variable/dm-sans'
+import headingFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url'
+import emphasisFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-italic.woff2?url'
+import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url'
 import { booking } from './booking'
 import './site.css'
 import { cards } from './social'
@@ -14,14 +17,17 @@ const card = Object.hasOwn(cards, slug) ? slug as keyof typeof cards : 'home'
 const image = new URL(`/social/${card}.jpg`, Astro.site)
 const imageAlt = `Monument Indoor Golf — ${cards[card].join(' · ')}`
 const links = [
-  ['/#play', 'The Bays'], ['/#memberships', 'Memberships'], ['/instruction', 'Instruction'],
-  ['/#leagues', 'Leagues & Events'], ['/about', 'Our Story'], ['/#faq', 'FAQ'],
+  ['/bays/', 'The Bays'], ['/memberships/', 'Memberships'], ['/instruction/', 'Instruction'],
+  ['/events/', 'Leagues & Events'], ['/about/', 'Our Story'],
 ]
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  {slug === '' && [headingFont, emphasisFont, bodyFont].map(href => (
+    <link rel="preload" href={href} as="font" type="font/woff2" crossorigin="anonymous" />
+  ))}
   <script is:inline>
     let optedOut = navigator.globalPrivacyControl === true;
     try { optedOut ||= localStorage.getItem('mig-analytics') === 'off'; } catch {}
@@ -76,7 +82,7 @@ const links = [
       </svg>
     </button>
     <nav id="main-nav" aria-label="Main">
-      {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.replace(/\/$/, '') === href ? 'page' : undefined}>{label}</a>)}
+      {links.map(([href, label]) => <a href={href} aria-current={slug === href.slice(1, -1) ? 'page' : undefined}>{label}</a>)}
     </nav>
     <a class="button" href={booking.bay} data-event="booking_click" data-placement="header">Book a bay ↗</a>
   </header>
@@ -100,6 +106,7 @@ const links = [
   <main id="main" tabindex="-1"><slot /></main>
   <footer>
     <a href="/">Monument Indoor Golf</a>
+    <a href="/#faq">FAQ</a>
     <a href="/#location">Directions</a>
     <a href={booking.events} data-event="email_click" data-placement="footer">Contact us</a>
     <a href="/privacy/">Privacy</a>
