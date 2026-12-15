@@ -2,6 +2,7 @@
 import Memberships from '../Memberships.astro'
 import { Image } from 'astro:assets'
 import bay from '../bay.png'
+import derek from '../derek-novotny.png'
 import { booking } from '../booking'
 import Layout from '../Layout.astro'
 import device from '../trackman-io.png'
@@ -77,7 +78,10 @@ const questions = [
     <section class="answers" id="faq">
       <h2>Before you <i>play</i></h2>
       {questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-      <p>Looking for lessons? <a href="/instruction">Meet Derek Novotny, PGA ↗</a></p>
+      <a class="lesson-callout" href="/instruction">
+        <Image src={derek} alt="" width={160} format="webp" />
+        <span>Looking for lessons?<span class="lesson-link">Meet Derek Novotny, PGA&nbsp;↗</span></span>
+      </a>
     </section>
     <section class="location" id="location">
       <h2>Find us in <i>Monument</i></h2>

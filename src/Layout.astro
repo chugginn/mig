@@ -23,11 +23,34 @@ const links = [
 <body id="top">
   <header>
     <a href="/"><img src="/logo.svg" width="200" height="65" alt="Monument Indoor Golf home" /></a>
-    <nav aria-label="Main">
+    <button class="menu-toggle" type="button" aria-label="Main menu" aria-controls="main-nav" aria-expanded="false" hidden>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 5h18M3 12h18M3 19h18" />
+        <path d="M5 5l14 14M19 5L5 19" />
+      </svg>
+    </button>
+    <nav id="main-nav" aria-label="Main">
       {links.map(([href, label]) => <a href={href} aria-current={Astro.url.pathname.replace(/\/$/, '') === href ? 'page' : undefined}>{label}</a>)}
     </nav>
     <a class="button" href={booking.bay}>Book a bay ↗</a>
   </header>
+  <script is:inline>
+    const toggle = document.querySelector('.menu-toggle')
+    const nav = document.getElementById('main-nav')
+    const closeMenu = () => toggle.setAttribute('aria-expanded', 'false')
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'))
+    })
+    nav.addEventListener('click', closeMenu)
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu()
+        toggle.focus()
+      }
+    })
+    matchMedia('(max-width: 720px)').addEventListener('change', closeMenu)
+    toggle.hidden = false
+  </script>
   <main><slot /></main>
   <footer>
     <a href="/">Monument Indoor Golf</a>

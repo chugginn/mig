@@ -53,7 +53,31 @@
 .answers { max-width: 850px; margin: auto; padding: clamp(54px, 7vw, 120px) 6vw; box-sizing: content-box; }
 .answers h2 { text-align: center; margin-bottom: 38px; }
 .answers p { max-width: 66ch; }
-.answers > p { text-align: center; margin: 32px auto 0; }
+.lesson-callout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 3vw, 22px);
+  margin-top: 32px;
+  padding: 20px 3%;
+  border-radius: 6px;
+  background: var(--paper);
+  text-decoration: none;
+  line-height: 1.3;
+}
+.lesson-callout img {
+  width: clamp(52px, 16vw, 80px);
+  height: auto;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+}
+.lesson-callout > span { font-size: clamp(18px, 4.8vw, 24px); }
+.lesson-link {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(14px, 3.8vw, 17px);
+  text-decoration: underline var(--gold) 2px;
+}
 .answers summary { display: flex; justify-content: space-between; gap: 20px; }
 .answers summary::after { content: '+'; font-size: 1.5rem; line-height: 1; }
 .answers details[open] summary::after { content: '−'; }
